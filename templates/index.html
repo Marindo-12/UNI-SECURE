@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNI-SECURE | Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">U</div>
+        <div><strong>UNI-SECURE</strong><span>Security Lab</span></div>
+      </div>
+      <div class="nav-label">ESPACE DE TRAVAIL</div>
+      <a class="nav-item active" href="#"><span>▦</span> Vue générale</a>
+      <a class="nav-item" href="#students"><span>♙</span> Étudiants</a>
+      <a class="nav-item" href="#activity"><span>◷</span> Journal d'activité</a>
+      <div class="nav-label nav-label-spaced">SÉCURITÉ</div>
+      <a class="nav-item disabled" href="#" title="Module ajouté à l'étape suivante"><span>⬡</span> Security Lab <small>Étape 2</small></a>
+      <a class="nav-item disabled" href="#" title="Module ajouté à l'étape suivante"><span>✧</span> Assistant IA <small>Étape 3</small></a>
+      <a class="nav-item disabled" href="#" title="Module ajouté à l'étape suivante"><span>⚙</span> Administration <small>Étape 3</small></a>
+      <div class="sidebar-bottom">
+        <div class="demo-chip"><span></span> Environnement de démonstration</div>
+        <p>UNI-SECURE · Projet pédagogique</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">ESPACE ADMINISTRATEUR</div>
+          <h1>Vue générale</h1>
+          <p class="subtitle">Bienvenue dans votre laboratoire de sécurité des bases de données.</p>
+        </div>
+        <div class="top-actions">
+          <div class="status-pill"><span></span> Base locale active</div>
+          <div class="avatar">AD</div>
+        </div>
+      </header>
+
+      <section class="welcome-card">
+        <div>
+          <div class="welcome-kicker">UNIVERSITY DATABASE SECURITY</div>
+          <h2>Comprendre. Tester. Sécuriser.</h2>
+          <p>Explorez les données universitaires et découvrez comment protéger leur confidentialité, leur intégrité et leur disponibilité.</p>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+          <div class="art-ring ring-one"></div><div class="art-ring ring-two"></div>
+          <div class="shield">✓</div>
+          <div class="art-dot dot-one"></div><div class="art-dot dot-two"></div>
+        </div>
+      </section>
+
+      <section class="section-heading">
+        <div><h2>Indicateurs de la base</h2><p>Vue synthétique des données de démonstration</p></div>
+        <span class="updated-label">DONNÉES FICTIVES</span>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card">
+          <div class="stat-top"><span>Utilisateurs</span><span class="stat-icon blue">♙</span></div>
+          <strong>{{ stats.users }}</strong><small>Comptes enregistrés</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Étudiants</span><span class="stat-icon violet">▤</span></div>
+          <strong>{{ stats.students }}</strong><small>Profils universitaires</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Notes</span><span class="stat-icon cyan">▧</span></div>
+          <strong>{{ stats.grades }}</strong><small>Évaluations enregistrées</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Accès bloqués</span><span class="stat-icon orange">⬡</span></div>
+          <strong>{{ stats.alerts }}</strong><small>Événements de sécurité</small>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel students-panel" id="students">
+          <div class="panel-header">
+            <div><h2>Étudiants</h2><p>Extrait de la base universitaire</p></div>
+            <span class="count-badge">{{ students|length }} profils</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ÉTUDIANT</th><th>FILIÈRE</th><th>NOTES</th><th>MOYENNE</th></tr></thead>
+              <tbody>
+                {% for student in students %}
+                <tr>
+                  <td><div class="student-cell"><div class="student-avatar">{{ student.first_name[0] }}{{ student.last_name[0] }}</div><div><strong>{{ student.first_name }} {{ student.last_name }}</strong><small>{{ student.student_number }}</small></div></div></td>
+                  <td>{{ student.program }}</td>
+                  <td>{{ student.grade_count }}</td>
+                  <td><span class="grade-pill">{{ student.average_grade if student.average_grade is not none else "—" }}/20</span></td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel activity-panel" id="activity">
+          <div class="panel-header"><div><h2>Activité récente</h2><p>Journal d'audit</p></div><span class="live-dot">LIVE</span></div>
+          <div class="activity-list">
+            {% for log in logs %}
+            <div class="activity-item">
+              <div class="activity-marker {{ 'blocked' if log.status == 'BLOCKED' else 'success' }}"></div>
+              <div class="activity-copy"><strong>{{ log.action }}</strong><span>{{ log.username }} · {{ log.created_at }}</span></div>
+              <span class="log-status {{ log.status|lower }}">{{ log.status }}</span>
+            </div>
+            {% else %}
+            <p class="empty-state">Aucune activité enregistrée.</p>
+            {% endfor %}
+          </div>
+        </article>
+      </section>
+      <footer>UNI-SECURE <span>•</span> Toutes les données affichées sont fictives et locales.</footer>
+    </main>
+  </div>
+</body>
+</html>
